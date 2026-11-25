@@ -1,0 +1,690 @@
+/* =========================================
+   VARIABLES DE IDENTIDAD VISUAL SKYNETSOLUTION
+   ========================================= */
+:root {
+    --azul-oscuro: #07172E;
+    --azul-medio: #102C50;
+    --azul-acento: #0876B9;
+    --azul-acento-fondo: #0B4B84;
+    --negro: #071326;
+    --cian: #08A9F4;
+    --cian-hover: #0788D1;
+    --blanco: #FFFFFF;
+    --gris-fondo: #F3F6FB;
+    --gris-texto: #46566C;
+    --borde: #D7E0EA;
+    --cian-whatsapp: #0799E6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--gris-fondo);
+    color: var(--negro);
+    line-height: 1.6;
+}
+
+/* =========================================
+   1. ENCABEZADO Y MENÚ DE NAVEGACIÓN
+   ========================================= */
+.encabezado {
+    background-color: var(--negro);
+    color: var(--blanco);
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid var(--cian);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icono {
+    font-size: 2rem;
+    background: var(--cian);
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+.logo-texto h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.logo-texto h1 span {
+    color: var(--cian);
+}
+
+.logo-texto small {
+    font-size: 0.75rem;
+    color: #D4DFEA;
+    letter-spacing: 1px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu a {
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.menu a:hover {
+    color: var(--cian);
+}
+
+.menu .btn-menu {
+    background-color: var(--cian);
+    color: var(--negro);
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+}
+
+.menu .btn-menu:hover {
+    background-color: var(--cian-hover);
+    color: var(--negro);
+}
+
+/* =========================================
+   2. PORTADA PRINCIPAL (HERO)
+   ========================================= */
+.portada {
+    background: linear-gradient(135deg, var(--negro) 0%, var(--azul-oscuro) 100%);
+    color: var(--blanco);
+    padding: 70px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.portada-contenido {
+    flex: 1;
+}
+
+.badge-hero {
+    background-color: rgba(8, 169, 244, 0.12);
+    color: var(--cian);
+    border: 1px solid var(--cian);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.portada-contenido h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.portada-contenido h2 span {
+    color: var(--cian);
+}
+
+.slogan-sub {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cian);
+    margin-bottom: 15px;
+}
+
+.descripcion-hero {
+    color: #D4DFEA;
+    margin-bottom: 30px;
+    max-width: 550px;
+}
+
+.portada-botones {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-amarillo {
+    background-color: var(--cian);
+    color: var(--negro);
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-amarillo:hover {
+    background-color: var(--cian-hover);
+    transform: translateY(-2px);
+}
+
+.btn-borde {
+    border: 2px solid var(--blanco);
+    color: var(--blanco);
+    padding: 10px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-borde:hover {
+    background-color: var(--cian);
+    color: var(--negro);
+}
+
+.portada-imagen {
+    flex: 1;
+    text-align: center;
+}
+
+.portada-imagen img {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 20px;
+    border: 4px solid var(--cian);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   3. SECCIÓN SOBRE NOSOTROS
+   ========================================= */
+.sobre-nosotros {
+    background-color: var(--blanco);
+    padding: 70px 6%;
+}
+
+.contenedor-nosotros {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.nosotros-imagen {
+    flex: 1;
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(10, 25, 47, 0.15);
+}
+
+.nosotros-texto {
+    flex: 1;
+}
+
+.etiqueta-seccion {
+    color: var(--azul-acento);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.nosotros-texto h2 {
+    font-size: 2.1rem;
+    color: var(--azul-oscuro);
+    margin: 10px 0 20px;
+}
+
+.nosotros-texto p {
+    color: var(--gris-texto);
+    margin-bottom: 15px;
+}
+
+.btn-azul {
+    background-color: var(--azul-acento-fondo);
+    color: var(--blanco);
+    padding: 12px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.btn-azul:hover {
+    background-color: var(--azul-acento);
+    color: var(--negro);
+}
+
+/* =========================================
+   4. CATÁLOGO DE PRODUCTOS
+   ========================================= */
+.catalogo {
+    padding: 70px 6%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-seccion h2 {
+    font-size: 2.3rem;
+    color: var(--azul-oscuro);
+}
+
+.titulo-seccion p {
+    color: var(--gris-texto);
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 30px;
+}
+
+.tarjeta-producto {
+    background-color: var(--blanco);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid var(--azul-oscuro);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(10, 25, 47, 0.18);
+    border-top-color: var(--cian);
+}
+
+.producto-img img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.producto-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.producto-info h3 {
+    color: var(--azul-oscuro);
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.producto-info p {
+    color: var(--gris-texto);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.precio {
+    font-size: 0.95rem;
+    color: var(--negro);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.precio span {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--azul-acento);
+}
+
+.btn-tarjeta {
+    background-color: var(--azul-oscuro);
+    color: var(--cian);
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.btn-tarjeta:hover {
+    background-color: var(--negro);
+}
+
+/* =========================================
+   5. PROMOCIONES / DESTACADOS
+   ========================================= */
+.promociones {
+    padding: 20px 6% 60px;
+}
+
+.banner-promo {
+    max-width: 1150px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-acento-fondo));
+    color: var(--blanco);
+    padding: 35px 45px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-left: 8px solid var(--cian);
+}
+
+.badge-promo {
+    background-color: var(--cian);
+    color: var(--negro);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 15px;
+}
+
+.promo-texto h2 {
+    margin: 10px 0 5px;
+    font-size: 1.6rem;
+}
+
+/* =========================================
+   6. CALCULADORA DE PRECIOS
+   ========================================= */
+.seccion-calculadora {
+    background-color: var(--gris-fondo);
+    color: var(--negro);
+    padding: 70px 6%;
+}
+
+.calculadora-box {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: var(--blanco);
+    padding: 40px;
+    border-radius: 22px;
+    border: 2px solid var(--borde);
+}
+
+.calc-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.calc-header h2 {
+    color: var(--azul-oscuro);
+    font-size: 2rem;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.calc-inputs label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    margin-top: 15px;
+}
+
+.calc-inputs select,
+.calc-inputs input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    font-size: 1rem;
+    margin-bottom: 15px;
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.btn-full {
+    width: 100%;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.calc-resultado {
+    background-color: var(--azul-medio);
+    color: var(--blanco);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px dashed var(--cian);
+}
+
+.monto-total {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--cian);
+    margin: 10px 0;
+}
+
+.calc-resultado small {
+    color: #D4DFEA;
+    font-size: 0.8rem;
+}
+
+#calc-mensaje {
+    display: block;
+    min-height: 1.2em;
+    color: var(--cian);
+}
+
+/* =========================================
+   7. FORMULARIO DE PEDIDO Y WHATSAPP
+   ========================================= */
+.seccion-contacto {
+    padding: 70px 6%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+}
+
+.formulario-box {
+    background-color: var(--blanco);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.formulario-box h2 {
+    color: var(--azul-oscuro);
+    margin-bottom: 5px;
+}
+
+.formulario-box p {
+    color: var(--gris-texto);
+    margin-bottom: 20px;
+}
+
+.formulario-box label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    margin-top: 12px;
+    color: var(--azul-oscuro);
+}
+
+.formulario-box input,
+.formulario-box textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.formulario-box input::placeholder,
+.formulario-box textarea::placeholder {
+    color: var(--gris-texto);
+}
+
+.calc-inputs select option {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.info-whatsapp-box {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    padding: 35px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.info-whatsapp-box h3 {
+    font-size: 1.7rem;
+    color: var(--cian);
+    margin-bottom: 10px;
+}
+
+.btn-whatsapp {
+    background-color: var(--cian-whatsapp);
+    color: var(--negro);
+    font-weight: 800;
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    margin: 25px 0;
+    font-size: 1.1rem;
+    transition: transform 0.2s;
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.03);
+}
+
+.garantias {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.garantia-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: var(--azul-medio);
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+.garantia-item span {
+    font-size: 1.5rem;
+}
+
+.garantia-item p {
+    font-size: 0.85rem;
+    color: #D4DFEA;
+}
+
+/* =========================================
+   8. PIE DE PÁGINA
+   ========================================= */
+.pie-pagina {
+    background-color: var(--negro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 35px 6%;
+    border-top: 4px solid var(--cian);
+}
+
+.pie-pagina h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.pie-pagina h3 span {
+    color: var(--cian);
+}
+
+.pie-pagina p {
+    color: #D4DFEA;
+    font-size: 0.9rem;
+}
+
+.pie-pagina .copyright {
+    margin-top: 15px;
+    font-size: 0.8rem;
+    color: #AAB8C8;
+}
+
+/* =========================================
+   ADAPTACIÓN A CELULARES (RESPONSIVE)
+   ========================================= */
+@media (max-width: 850px) {
+    .encabezado {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .portada,
+    .contenedor-nosotros,
+    .banner-promo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .portada-contenido h2 {
+        font-size: 2.1rem;
+    }
+
+    .portada-botones {
+        justify-content: center;
+    }
+
+    .calc-grid,
+    .contacto-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkynetSolution | Tus ideas, impresas y resueltas</title>
+    <!-- Enlace a la hoja de estilos separada -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Fuente moderna de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- 1. ENCABEZADO Y MENÚ DE NAVEGACIÓN -->
+    <header class="encabezado">
+        <div class="logo">
+            <span class="logo-icono">🖨️</span>
+            <div class="logo-texto">
+                <h1>Skynet<span>Solution</span></h1>
+                <small>Imprime • Crea • Destaca</small>
+            </div>
+        </div>
+        <nav class="menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#promociones">Promociones</a>
+            <a href="#calculadora">Calculadora</a>
+            <a href="#contacto" class="btn-menu">Pedir Ahora</a>
+        </nav>
+    </header>
+
+    <!-- 2. PORTADA PRINCIPAL (HERO) -->
+    <section id="inicio" class="portada">
+        <div class="portada-contenido">
+            <span class="badge-hero">SOLUCIONES TECNOLÓGICAS Y PAPELERÍA</span>
+            <h2>Tus ideas, en las <span>mejores impresiones</span></h2>
+            <p class="slogan-sub">Calidad • Rapidez • Excelente Precio</p>
+            <p class="descripcion-hero">
+                Ayudamos a estudiantes, familias y emprendedores a resolver sus necesidades de impresión, trabajos y
+                celebraciones sin salir del barrio.
+            </p>
+            <div class="portada-botones">
+                <a href="#productos" class="btn-amarillo">Ver Catálogo</a>
+                <a href="#calculadora" class="btn-borde">Cotizar Precio</a>
+            </div>
+        </div>
+        <div class="portada-imagen">
+            <!-- Cambia este src por "img/hero.jpg" cuando guardes tu imagen -->
+            <img src="img/logo.jpeg" alt="Impresiones de alta calidad SkynetSolution">
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN SOBRE NOSOTROS -->
+    <section id="nosotros" class="sobre-nosotros">
+        <div class="contenedor-nosotros">
+            <div class="nosotros-imagen">
+                <!-- Cambia este src por "img/nosotros.jpg" -->
+                <img src="img/portada1..png" alt="Asesoría y trabajos SkynetSolution">
+            </div>
+            <div class="nosotros-texto">
+                <span class="etiqueta-seccion">CONÓCENOS</span>
+                <h2>Tus ideas, impresas y resueltas</h2>
+                <p>
+                    En <strong>SkynetSolution</strong> asesoramos, consultamos y realizamos trabajos e impresiones,
+                    stickers, tarjetas personalizadas para celebraciones y anillados con atención rápida y cercana.
+                </p>
+                <p>
+                    Nos diferenciamos por brindar precios claros, acompañamiento personalizado y entregas puntuales para
+                    estudiantes, familias y emprendedores.
+                </p>
+                <a href="#contacto" class="btn-azul">Hablar con nosotros</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CATÁLOGO DE PRODUCTOS -->
+    <section id="productos" class="catalogo">
+        <div class="titulo-seccion">
+            <span class="etiqueta-seccion">CATÁLOGO</span>
+            <h2>Nuestros Productos</h2>
+            <p>Soluciones personalizadas con acabados profesionales</p>
+        </div>
+
+        <div class="grid-productos">
+            <!-- Producto 1 -->
+            <article class="tarjeta-producto">
+                <div class="producto-img">
+                    <!-- Cambia por "img/stickers.jpg" -->
+                    <img src="img/stikers.jpeg" alt="Stickers Personalizados">
+                </div>
+                <div class="producto-info">
+                    <h3>Stickers Personalizados</h3>
+                    <p>Stickers por encargo con tu diseño, nombre, logo o frase para tu marca o evento.</p>
+                    <div class="precio">Desde <span>$7.000</span></div>
+                    <a href="#calculadora" class="btn-tarjeta" data-producto="7000">Cotizar este producto</a>
+                </div>
+            </article>
+
+            <!-- Producto 2 -->
+            <article class="tarjeta-producto">
+                <div class="producto-img">
+                    <!-- Cambia por "img/tarjeta.jpg" -->
+                    <img src="img/tarjeta.jpeg" alt="Tarjeta de Cumpleaños Personalizada">
+                </div>
+                <div class="producto-info">
+                    <h3>Tarjeta de Cumpleaños Personalizada</h3>
+                    <p>Diseño único con foto, nombre y mensaje especial para cumpleaños y baby shower.</p>
+                    <div class="precio">Desde <span>$8.000</span></div>
+                    <a href="#calculadora" class="btn-tarjeta" data-producto="8000">Cotizar este producto</a>
+                </div>
+            </article>
+
+            <!-- Producto 3 -->
+            <article class="tarjeta-producto">
+                <div class="producto-img">
+                    <!-- Cambia por "img/impresion.jpg" -->
+                    <img src="img/impresion.jpeg"
+                        alt="Impresión Blanco y Negro">
+                </div>
+                <div class="producto-info">
+                    <h3>Impresión Blanco y Negro</h3>
+                    <p>Impresión nítida tamaño carta u oficio ideal para trabajos escolares y documentos.</p>
+                    <div class="precio">Desde <span>$1.000</span></div>
+                    <a href="#calculadora" class="btn-tarjeta" data-producto="1000">Cotizar este producto</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 5. SECCIÓN DE PROMOCIONES / DESTACADOS -->
+    <section id="promociones" class="promociones">
+        <div class="banner-promo">
+            <div class="promo-texto">
+                <span class="badge-promo">PAQUETE ESTUDIANTIL Y EMPRENDEDOR</span>
+                <h2>¿Necesitas imprimir y anillar tus trabajos?</h2>
+                <p>Pregunta por nuestros combos de impresión a color ($1.500 c/u) + anillado profesional ($5.000).</p>
+            </div>
+            <a href="#contacto" class="btn-amarillo">Solicitar Combo</a>
+        </div>
+    </section>
+
+    <!-- 6. SECCIÓN CALCULADORA DE PRECIOS (Visual según guía) -->
+    <section id="calculadora" class="seccion-calculadora">
+        <div class="calculadora-box">
+            <div class="calc-header">
+                <h2>Calculadora de Precios</h2>
+                <p>Cotiza fácil y rápido antes de hacer tu pedido</p>
+            </div>
+
+            <div class="calc-grid">
+                <div class="calc-inputs">
+                    <label for="producto-calc">Producto:</label>
+                    <select id="producto-calc" required>
+                        <option value="">Selecciona un producto</option>
+                        <option value="7000">Stickers Personalizados ($7.000)</option>
+                        <option value="8000">Tarjeta de Cumpleaños ($8.000)</option>
+                        <option value="1000">Impresión Blanco y Negro ($1.000)</option>
+                        <option value="1500">Impresión a Color ($1.500)</option>
+                        <option value="5000">Anillado de Trabajo ($5.000)</option>
+                    </select>
+
+                    <label for="cantidad-calc">Cantidad:</label>
+                    <input type="number" id="cantidad-calc" value="1" min="1" step="1">
+
+                    <button type="button" class="btn-amarillo btn-full" id="calcular">Calcular</button>
+                </div>
+
+                <div class="calc-resultado">
+                    <span>Total estimado a pagar:</span>
+                    <div class="monto-total" id="monto-total" aria-live="polite">$0</div>
+                    <small id="calc-mensaje" role="status" aria-live="polite"></small>
+                    <small>*Podrás confirmar los detalles finales directamente por WhatsApp.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FORMULARIO DE PEDIDO Y CONTACTO WHATSAPP -->
+    <section id="contacto" class="seccion-contacto">
+        <div class="contacto-grid">
+            <!-- Formulario de pedido -->
+            <div class="formulario-box">
+                <h2>Haz tu Pedido</h2>
+                <p>Completa tus datos para preparar tu solicitud</p>
+                <form id="formulario-pedido">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" placeholder="Ej: María Pérez" required>
+
+                    <label for="whatsapp-cliente">Tu WhatsApp</label>
+                    <input type="tel" id="whatsapp-cliente" placeholder="Ej: 300 123 4567" required>
+
+                    <label for="correo">Correo (Opcional)</label>
+                    <input type="email" id="correo" placeholder="tucorreo@email.com">
+
+                    <label for="detalle">Mensaje o Detalle de tu pedido</label>
+                    <textarea id="detalle" rows="4"
+                        placeholder="Escribe qué producto necesitas, cantidad, tamaño o idea de diseño..."></textarea>
+
+                    <button type="submit" class="btn-azul btn-full">Enviar Pedido</button>
+                </form>
+            </div>
+
+            <!-- Información directa y WhatsApp -->
+            <div class="info-whatsapp-box">
+                <h3>Contáctanos por WhatsApp</h3>
+                <p>¡Estamos listos para ayudarte con tus impresiones y diseños personalizados!</p>
+
+                <a href="https://wa.me/573024102862?text=Hola%20SkynetSolution,%20quiero%20hacer%20una%20cotización"
+                    target="_blank" class="btn-whatsapp">
+                    💬 Escribir al 302 410 2862
+                </a>
+
+                <div class="garantias">
+                    <div class="garantia-item">
+                        <span>🛡️</span>
+                        <div>
+                            <strong>Compra Segura</strong>
+                            <p>Atención directa y confiable</p>
+                        </div>
+                    </div>
+                    <div class="garantia-item">
+                        <span>⚡</span>
+                        <div>
+                            <strong>Atención Rápida</strong>
+                            <p>Respuestas y entregas ágiles</p>
+                        </div>
+                    </div>
+                    <div class="garantia-item">
+                        <span>⭐</span>
+                        <div>
+                            <strong>Calidad Garantizada</strong>
+                            <p>Impresiones nítidas y acabados limpios</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+        <div class="footer-contenido">
+            <h3>Skynet<span>Solution</span></h3>
+            <p class="copyright">© 2026 SkynetSolution - NCAM. Todos los derechos reservados.</p>
+            <p class="copyright">Asistido por IA y revisado por el autor.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js" defer></script>
+</body>
+
+</html>
