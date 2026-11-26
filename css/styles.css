@@ -483,11 +483,60 @@ body {
     border: 1px dashed var(--cian);
 }
 
+.calc-resultado h3 {
+    color: var(--cian);
+    margin-bottom: 12px;
+}
+
+.detalle-cotizacion {
+    display: grid;
+    margin: 18px 0 24px;
+    text-align: left;
+}
+
+.detalle-cotizacion p {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.detalle-cotizacion strong {
+    text-align: right;
+}
+
+.total-etiqueta {
+    font-weight: 600;
+}
+
 .monto-total {
     font-size: 3rem;
     font-weight: 800;
     color: var(--cian);
     margin: 10px 0;
+}
+
+.resultado-acciones {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.resultado-acciones a {
+    display: block;
+    margin: 0;
+    text-align: center;
+    text-decoration: none;
+}
+
+.resultado-acciones .btn-azul {
+    background-color: var(--azul-acento-fondo);
+    color: var(--blanco);
+}
+
+.resultado-acciones .btn-azul:hover {
+    background-color: var(--azul-acento);
 }
 
 .calc-resultado small {
@@ -686,5 +735,28 @@ body {
     .calc-grid,
     .contacto-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .calculadora-box {
+        padding: 24px;
+    }
+
+    .calc-resultado {
+        padding: 22px;
+    }
+
+    .monto-total {
+        font-size: 2.4rem;
+    }
+
+    .detalle-cotizacion p {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .detalle-cotizacion strong {
+        text-align: left;
     }
 }

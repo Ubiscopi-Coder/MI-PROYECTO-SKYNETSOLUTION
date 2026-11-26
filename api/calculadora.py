@@ -1,10 +1,6 @@
-import logging
-import mimetypes
-from pathlib import Path
-from urllib.parse import parse_qs
 from html import escape
-
-RAIZ_PROYECTO = Path(__file__).resolve().parent.parent
+from http.server import BaseHTTPRequestHandler
+from urllib.parse import parse_qs, quote
 
 PRODUCTOS = {
     "7000": ("Stickers Personalizados", 7000),
@@ -13,6 +9,11 @@ PRODUCTOS = {
     "1500": ("Impresión a Color", 1500),
     "5000": ("Anillado de Trabajo", 5000),
 }
+
+FUENTE_POPPINS = (
+    "https://fonts.googleapis.com/css2?family=Poppins:"
+    "wght@400;600;700;800&display=swap"
+)
 
 
 def formatear_pesos(monto: int) -> str:
@@ -44,213 +45,142 @@ def cotizar_pedido(producto_valor: str, cantidad: int) -> dict:
 
 
 def crear_pagina(titulo: str, contenido: str) -> str:
-    return f"""
-    <!DOCTYPE html>
-    <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{escape(titulo)} | SkynetSolution</title>
-        <style>
-            body {{
-                font-family: Arial, sans-serif;
-                background: #f4f4f4;
-                margin: 0;
-                padding: 30px 15px;
-            }}
-            .contenedor {{
-                max-width: 500px;
-                margin: 50px auto;
-                background: white;
-                padding: 30px;
-                border-radius: 15px;
-                text-align: center;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            }}
-            h1 {{ color: #222; }}
-            .total {{
-                font-size: 32px;
-                font-weight: bold;
-                color: #d49b00;
-                margin: 20px 0;
-            }}
-            .detalle {{
-                line-height: 1.8;
-                color: #555;
-            }}
-            a {{
-                display: block;
-                text-decoration: none;
-                padding: 14px;
-                border-radius: 8px;
-                margin-top: 15px;
-                font-weight: bold;
-            }}
-            .whatsapp {{
-                background: #25D366;
-                color: white;
-            }}
-            .volver {{
-                background: #222;
-                color: white;
-            }}
-        </style>
-    </head>
-    <body>
-        <div class="contenedor">
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{escape(titulo)} | SkynetSolution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="{FUENTE_POPPINS}" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <main class="seccion-calculadora">
+        <section class="calculadora-box">
+            <header class="calc-header">
+                <span class="etiqueta-seccion">SKYNETSOLUTION</span>
+                <h2>{escape(titulo)}</h2>
+                <p>Tus ideas, impresas y resueltas</p>
+            </header>
             {contenido}
-        </div>
-    </body>
-    </html>
-    """
+        </section>
+    </main>
+</body>
+</html>
+"""
 
 
-def responder(start_response, estado: str, contenido: bytes, tipo: str):
-    start_response(
-        estado,
-        [
-            ("Content-Type", tipo),
-            ("Content-Length", str(len(contenido))),
-        ],
-    )
-    return [contenido]
-
-
-def responder_texto(start_response, estado: str, contenido: str):
-    return responder(
-        start_response,
-        estado,
-        contenido.encode("utf-8"),
-        "text/html; charset=utf-8",
-    )
-
-
-def procesar_formulario(cuerpo: bytes) -> str:
-    formulario = parse_qs(cuerpo.decode("utf-8"), keep_blank_values=True)
-    producto_valor = formulario.get("producto", [""])[0]
-    cantidad_texto = formulario.get("cantidad", [""])[0]
-
-    try:
-        cantidad = int(cantidad_texto)
-    except ValueError:
-        raise ValueError("La cantidad debe ser un número entero.") from None
-
-    resumen = cotizar_pedido(producto_valor, cantidad)
+def crear_resultado(resumen: dict) -> str:
     nombre = escape(resumen["producto"])
+    cantidad = resumen["cantidad"]
     precio = formatear_pesos(resumen["precio_unitario"])
     total = resumen["total_formateado"]
-
-    enlace_whatsapp = "https://wa.me/573024102862?text=" + escape(
+    mensaje = (
         "Hola, quiero cotizar un pedido en SkynetSolution.\n"
         f"Producto: {resumen['producto']}\n"
         f"Cantidad: {cantidad}\n"
         f"Precio unitario: {precio}\n"
-        f"Total estimado: {total}",
+        f"Total estimado: {total}"
+    )
+    enlace_whatsapp = escape(
+        f"https://wa.me/573024102862?text={quote(mensaje)}",
         quote=True,
     )
 
-    return crear_pagina(
-        "Resultado de la cotización",
-        f"""
-        <h1>¡Cotización realizada!</h1>
-        <p class="detalle">
-            <strong>Producto:</strong> {nombre}<br>
-            <strong>Cantidad:</strong> {cantidad}<br>
-            <strong>Precio unitario:</strong> {precio}
-        </p>
-        <p>Total estimado:</p>
-        <div class="total">{total}</div>
-        <p class="detalle">
-            Podrás confirmar los detalles finales
-            directamente por WhatsApp.
-        </p>
-        <a class="whatsapp" href="{enlace_whatsapp}"
-           target="_blank" rel="noopener noreferrer">
-            Confirmar por WhatsApp
-        </a>
-        <a class="volver" href="/#calculadora">
-            Volver a la calculadora
-        </a>
-        """,
-    )
+    return f"""
+            <section class="calc-resultado" aria-labelledby="resumen-titulo">
+                <h3 id="resumen-titulo">Detalle de la cotización</h3>
+                <div class="detalle-cotizacion">
+                    <p><span>Producto</span><strong>{nombre}</strong></p>
+                    <p><span>Cantidad</span><strong>{cantidad}</strong></p>
+                    <p><span>Precio unitario</span><strong>{precio}</strong></p>
+                </div>
+                <p class="total-etiqueta">Total estimado</p>
+                <div class="monto-total">{total}</div>
+                <p>Confirma los detalles finales directamente por WhatsApp.</p>
+            </section>
+            <nav class="resultado-acciones" aria-label="Acciones de cotización">
+                <a
+                    class="btn-whatsapp"
+                    href="{enlace_whatsapp}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Confirmar por WhatsApp
+                </a>
+                <a class="btn-azul" href="/#calculadora">
+                    Volver a la calculadora
+                </a>
+            </nav>
+"""
 
 
-def servir_archivo(path: str, metodo: str, start_response):
-    if path == "/":
-        archivo = RAIZ_PROYECTO / "index.html"
-    elif path.startswith("/css/") or path.startswith("/img/"):
-        archivo = (RAIZ_PROYECTO / path.lstrip("/")).resolve()
-        if not archivo.is_relative_to(RAIZ_PROYECTO):
-            return responder_texto(start_response, "404 Not Found", "No encontrado")
-    else:
-        return responder_texto(start_response, "404 Not Found", "No encontrado")
-
-    if not archivo.is_file():
-        return responder_texto(start_response, "404 Not Found", "No encontrado")
-
-    contenido = archivo.read_bytes()
-    if metodo == "HEAD":
-        contenido = b""
-    tipo, _ = mimetypes.guess_type(str(archivo))
-    tipo = tipo or "application/octet-stream"
-    if tipo.startswith("text/"):
-        tipo += "; charset=utf-8"
-    return responder(start_response, "200 OK", contenido, tipo)
+def crear_error(mensaje: str) -> str:
+    return f"""
+            <section class="calc-resultado" role="alert">
+                <h3>No se pudo realizar el cálculo</h3>
+                <p>{escape(mensaje)}</p>
+                <div class="resultado-acciones">
+                    <a class="btn-azul" href="/#calculadora">
+                        Volver e intentarlo
+                    </a>
+                </div>
+            </section>
+"""
 
 
-def application(environ, start_response):
-    metodo = environ.get("REQUEST_METHOD", "GET").upper()
-    path = environ.get("PATH_INFO", "/")
+class handler(BaseHTTPRequestHandler):
+    def enviar_respuesta(self, contenido: str, estado: int = 200) -> None:
+        respuesta = contenido.encode("utf-8")
+        self.send_response(estado)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(respuesta)))
+        self.end_headers()
+        self.wfile.write(respuesta)
 
-    if path not in ("/api/calculadora", "/"):
-        if metodo in ("GET", "HEAD"):
-            return servir_archivo(path, metodo, start_response)
-        return responder_texto(start_response, "405 Method Not Allowed", "Método no permitido")
-
-    if metodo == "GET":
+    def do_GET(self) -> None:
         contenido = crear_pagina(
             "Calculadora",
             """
-            <h1>SkynetSolution</h1>
-            <p>Para utilizar la calculadora, selecciona un producto
-            y una cantidad desde nuestra página principal.</p>
-            <a class="volver" href="/#calculadora">
-                Volver a la calculadora
-            </a>
+            <section class="calc-resultado">
+                <p>Selecciona un producto y una cantidad en la página
+                principal para calcular el valor de tu pedido.</p>
+                <div class="resultado-acciones">
+                    <a class="btn-azul" href="/#calculadora">
+                        Volver a la calculadora
+                    </a>
+                </div>
+            </section>
             """,
         )
-        return responder_texto(start_response, "200 OK", contenido)
+        self.enviar_respuesta(contenido)
 
-    if metodo != "POST":
-        return responder_texto(start_response, "405 Method Not Allowed", "Método no permitido")
+    def do_POST(self) -> None:
+        try:
+            longitud = int(self.headers.get("Content-Length", "0"))
+            formulario = parse_qs(
+                self.rfile.read(longitud).decode("utf-8"),
+                keep_blank_values=True,
+            )
+            producto_valor = formulario.get("producto", [""])[0]
+            cantidad_texto = formulario.get("cantidad", [""])[0]
 
-    try:
-        longitud = int(environ.get("CONTENT_LENGTH") or "0")
-        cuerpo = environ["wsgi.input"].read(longitud)
-        contenido = procesar_formulario(cuerpo)
-        return responder_texto(start_response, "200 OK", contenido)
-    except (ValueError, UnicodeDecodeError) as error:
-        contenido = crear_pagina(
-            "Error en la cotización",
-            f"""
-            <h1>No se pudo realizar el cálculo</h1>
-            <p class="detalle">{escape(str(error))}</p>
-            <a class="volver" href="/#calculadora">
-                Volver e intentarlo nuevamente
-            </a>
-            """,
-        )
-        return responder_texto(start_response, "400 Bad Request", contenido)
-    except Exception:
-        logging.exception("No se pudo procesar la cotización")
-        contenido = crear_pagina(
-            "Error",
-            """
-            <h1>Ocurrió un problema</h1>
-            <p>No fue posible procesar la solicitud.</p>
-            <a class="volver" href="/#calculadora">
-                Volver a la calculadora
-            </a>
-            """,
-        )
-        return responder_texto(start_response, "500 Internal Server Error", contenido)
+            try:
+                cantidad = int(cantidad_texto)
+            except ValueError:
+                raise ValueError("La cantidad debe ser un número entero.") from None
+
+            resumen = cotizar_pedido(producto_valor, cantidad)
+            contenido = crear_pagina(
+                "Resultado de la cotización",
+                crear_resultado(resumen),
+            )
+            self.enviar_respuesta(contenido)
+        except (ValueError, UnicodeDecodeError) as error:
+            contenido = crear_pagina(
+                "Error en la cotización",
+                crear_error(str(error)),
+            )
+            self.enviar_respuesta(contenido, 400)
